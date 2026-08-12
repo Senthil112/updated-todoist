@@ -1,0 +1,20 @@
+# Increase PHP upload limits to allow files up to ~1GB.
+# These directives only work if PHP is running as an Apache module (mod_php) -
+# this is the default on XAMPP/WAMP for local development, which is what
+# google_oauth_config.php's redirect_uri (http://localhost/task2/...) indicates
+# this project is running under.
+
+# Max size of a single uploaded file
+php_value upload_max_filesize 1024M
+
+# Max size of the ENTIRE POST request (must be >= upload_max_filesize,
+# since the request also carries the other form fields).
+php_value post_max_size 1100M
+
+# Large uploads take longer - raise execution/input time limits so PHP
+# doesn't kill the request partway through a big transfer.
+php_value max_execution_time 600
+php_value max_input_time 600
+
+# PHP needs enough memory headroom to buffer/process the uploaded file.
+php_value memory_limit 1200M
